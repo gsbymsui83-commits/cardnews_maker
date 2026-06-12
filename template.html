@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Card News</title>
+    <!-- 웹폰트: Pretendard -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <style>
+        :root {
+            --bg-color: #F8FAFC; /* 아주 밝은 쿨그레이 (눈이 편안함) */
+            --text-main: #1E293B; /* 다크 그레이 */
+            --text-sub: #64748B;
+            --accent-color: #4F46E5; /* 인디고 포인트 컬러 */
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+            background-color: #e2e8f0; /* 작업 확인용 배경 (실제 캡처 영역 아님) */
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            padding: 50px;
+            color: var(--text-main);
+            word-break: keep-all; /* 한글 단어 단위 줄바꿈 방지 */
+        }
+
+        /* 공통 슬라이드 설정 (1080x1080) */
+        .slide {
+            width: 1080px;
+            height: 1080px;
+            background-color: var(--bg-color);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 100px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* -------------------------------------
+           슬라이드 1: 표지
+           ------------------------------------- */
+        #slide1 {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+        }
+        .s1-label {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+        .s1-title {
+            font-size: 80px;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 40px;
+        }
+        .s1-divider {
+            width: 100px;
+            height: 6px;
+            background-color: var(--accent-color);
+            border-radius: 3px;
+        }
+
+        /* -------------------------------------
+           슬라이드 2: 개념 & 패러다임 (Grid 활용)
+           ------------------------------------- */
+        .header {
+            margin-bottom: 60px;
+        }
+        .header h2 {
+            font-size: 48px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .header h2::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 48px;
+            background-color: var(--accent-color);
+            border-radius: 6px;
+        }
+        .s2-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            flex: 1;
+        }
+        .section-box {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 10px;
+        }
+        .grid-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .compare-col h4 {
+            font-size: 24px;
+            color: var(--text-sub);
+            margin-bottom: 15px;
+        }
+        .compare-col p {
+            font-size: 24px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .concept-list li {
+            font-size: 26px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            margin-left: 30px;
+        }
+
+        /* -------------------------------------
+           슬라이드 3: 왜 지금 알아야 할까? (Blockquote)
+           ------------------------------------- */
+        #slide3 {
+            justify-content: center;
+        }
+        .quote-container {
+            position: relative;
+            padding: 60px;
+            background-color: var(--card-bg);
+            border-radius: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        .quote-icon {
+            font-size: 120px;
+            color: var(--accent-color);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-family: serif;
+            line-height: 1;
+        }
+        .quote-text {
+            font-size: 38px;
+            line-height: 1.8;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* -------------------------------------
+           슬라이드 4: 마이 뉴러닝 (Checklist)
+           ------------------------------------- */
+        .checklist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            font-size: 32px;
+            line-height: 1.6;
+            font-weight: 500;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .check-icon {
+            color: #10B981; /* 성공/체크를 의미하는 그린 컬러 */
+            font-size: 36px;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        /* 슬라이드 번호 공통 */
+        .page-num {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 슬라이드 1: 표지 -->
+    <div id="slide1" class="slide">
+        <div class="s1-label">오늘의 AI 키워드</div>
+        <div class="s1-title">{{ data.keyword | safe }}</div>
+        <div class="s1-divider"></div>
+        <div class="page-num">1 / 4</div>
+    </div>
+
+    <!-- 슬라이드 2: 개념 & 패러다임 -->
+    <div id="slide2" class="slide">
+        <div class="header">
+            <h2>개념 & 패러다임</h2>
+        </div>
+        <div class="s2-content">
+            <!-- 개념 정리 -->
+            <div class="section-box">
+                <div class="section-title">개념 정리</div>
+                <ul class="concept-list">
+                    {% for item in data.concept %}
+                    <li><strong>{{ item.split(': ')[0] }}:</strong> {{ item.split(': ')[1] }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <!-- 패러다임 쉬프트 (Grid) -->
+            <div class="section-box">
+                <div class="section-title">패러다임 쉬프트</div>
+                <div class="grid-compare">
+                    <div class="compare-col">
+                        <h4>🕰️ 과거</h4>
+                        {% for item in data.paradigm_past %}
+                        <p>{{ item }}</p>
+                        {% endfor %}
+                    </div>
+                    <div class="compare-col">
+                        <h4>🚀 현재</h4>
+                        {% for item in data.paradigm_present %}
+                        <p>{{ item }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">2 / 4</div>
+    </div>
+
+    <!-- 슬라이드 3: 왜 지금 알아야 할까? -->
+    <div id="slide3" class="slide">
+        <div class="header">
+            <h2>왜 지금 알아야 할까?</h2>
+        </div>
+        <div class="quote-container">
+            <div class="quote-icon">"</div>
+            <div class="quote-text">
+                {{ data.why_now }}
+            </div>
+        </div>
+        <div class="page-num">3 / 4</div>
+    </div>
+
+    <!-- 슬라이드 4: 마이 뉴러닝 -->
+    <div id="slide4" class="slide">
+        <div class="header">
+            <h2>마이 뉴러닝</h2>
+        </div>
+        <ul class="checklist">
+            {% for item in data.insight %}
+            <li>
+                <div class="check-icon">✓</div>
+                <div>{{ item }}</div>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="page-num">4 / 4</div>
+    </div>
+
+</body>
+</html>
